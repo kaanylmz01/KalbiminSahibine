@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Canım Sevgilim 💖</title>
+  <style>
+    :root {
+      --bg1: #ffb6c1;
+      --bg2: #ffe6eb;
+      --text: #4b0c1d;
+      --accent: #ff4f73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 28px;
+      color: var(--accent);
+    }
+    p.lead {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff6585;
+    }
+    .letter {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .photo-container {
+      display: none;
+      margin-top: 24px;
+    }
+    .photo-container.visible {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+    .photo img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .photo p {
+      font-size: 16px;
+      color: var(--text);
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Sevgilim 💌</h1>
+      <p class="lead">Bunların Hepsi Senin İçin Sana Olan Sevgimden Sana Küçük Bir Hediye Seviyorum Seni. 💖</p>
+      <button id="startBtn" class="btn">Mektubu Oku</button>
+
+      <div id="letter" class="letter" style="display:none;">
+        <p>Sevgilim,</p>
+        <p>Sana duygularımı ilk anlattığım zaman bu kadar güzel bir çift olacağımızı düşünmemiştim.Sana olan duygularımın karşılıklı olduğunu söylediğin zaman hiç bu kadar mutlu olmamıştım o gün benim hayatımın değiştiği gündü.Bu hayatta gerçekten sevebileceğim güvenebileceğim dualarımın karışılığısın sevgilim.Keşke seni daha erken bulabilseydim ama Allah bizi en doğru zamanda karışılatırdı her ne kadar aynı şehirde olamasak birbirimizi göremesek,dokunamasak,hissedemesek,kokularımızı bilmesek,gözlerinin içine bakamasam da bu kalp senin yaşadağım sürece senin için atmaya devam edicek. 💖</p>
+        <p>Bu hayatta tek istediğim şey hayatımın geri kalanında seninle bir ömür boyu geçirmek aşkım iyi günde kötü günde her zaman yanında olarak geçirmek istiyorum dokunmak istediğim tek kişi hayatım boyunca bekleyeceğim tek kişisin sevgilim.Seni tanıdım günden beri senin olmadığın bi Dua yada Hayal kurmadım Bu kalp bu gözler seni göreceği günü sabırsızlıkla bekliyorum sevgilim.</p>
+        <p>Seni Tüm Kalbimle Seviyorum Aşkım Hayatımın En Güzel Parçası Olmaya Devam Et Ne kadar Zorlu Da Olsa Senden Vazgeçmeyeceğim…</p>
+        <button id="showPhotosBtn" class="btn">Fotoğrafları Göster</button>
+      </div>
+
+      <div id="photoContainer" class="photo-container">
+        <div class="photo">
+          <img id="photoImg" src="images/Sevgilim1.jpg" alt="Foto 1">
+         <p id="photoText">Birgün Bu Fotoğrafın Gerçeğini Çekeceğiz Sevgilim Ben Tüm Kalbimle O Günleri Göreceğimizi İnanıyorum Allaha Dua Ediyorum O Günleri Görmeden Bize Birşey Olmasın Diye. Allah Bizi Ayırmasın , Allah Seni Benden Beni Senden Eksik Etmesin Hayatımın Anlamı 💖</p>
+        </div>
+        <div class="nav-buttons">
+          <button id="prevBtn" class="btn">◀ Önceki</button>
+          <button id="nextBtn" class="btn">Sonraki ▶</button>
+        </div>
+      </div>
+
+      <audio id="bgMusic" src="images/asik-oldum-ben-sana.mp3.mp3" loop></audio>
+      <button id="musicBtn" class="btn" style="margin-top:20px;">🎵 Müziği Çal / Durdur</button>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const letter = document.getElementById('letter');
+    const showPhotosBtn = document.getElementById('showPhotosBtn');
+    const photoContainer = document.getElementById('photoContainer');
+    const photoImg = document.getElementById('photoImg');
+    const photoText = document.getElementById('photoText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    const photos = [
+      { src: 'images/Sevgilim1.jpg', text: 'Birgün Bu Fotoğrafın Gerçeğini Çekeceğiz Sevgilim Ben Tüm Kalbimle O Günleri Göreceğimizi İnanıyorum Allaha Dua Ediyorum O Günleri Görmeden Bize Birşey Olmasın Diye. Allah Bizi Ayırmasın , Allah Seni Benden Beni Senden Eksik Etmesin Hayatımın Anlamı 💖' },
+      { src: 'images/Sevgilim6.jpg', text: 'Seni Mutlu Etmek İçin Elimden Gelen Herşeyi Veriyorum Ve Vermeye De Devam Edeceğim O Gülen Yüzünü Hiç Bir Gün Soldurmayacağım. Senin O Güler Yüzün Benim İçin Dünyada Görebilceğim En Değerli Şeydir Yüzünü Güldüren Bensem Hiçbir Zaman Üzmeyeceğim Seni Sevgilim 💞' },
+      { src: 'images/Sevgilim5.jpg', text: 'Sana Olan Tüm Duygularımı Anlatmaya Kalksam Tüm Gün Dinleyeceğini Biliyorum. Sadece Bir Kısmını Buraya Yazıyorum Birgün Hiç Uzak Olmayacağımız Gün Geldiğinde Duygularımı Hergün Hissedeceksin Aşkım  💖' },
+      { src: 'images/Sevgilim7.jpg', text: 'Birgün Bunların Gerçeklerini Çektiğimizde Bunları Yan Yanayken Senin Yüzüne Söyleyeceğim. Seni Her Halinle Sonsuza Kadar Sevecek Olan Sevgilin 💖' }
+    ];
+
+    let current = 0;
+
+    startBtn.addEventListener('click', () => {
+      letter.style.display = 'block';
+      startBtn.style.display = 'none';
+    });
+
+    showPhotosBtn.addEventListener('click', () => {
+      letter.style.display = 'none';
+      photoContainer.classList.add('visible');
+      bgMusic.play();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      current = (current + 1) % photos.length;
+      updatePhoto();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      current = (current - 1 + photos.length) % photos.length;
+      updatePhoto();
+    });
+
+    function updatePhoto() {
+      photoImg.src = photos[current].src;
+      photoText.textContent = photos[current].text;
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) bgMusic.play();
+      else bgMusic.pause();
+    });
+  </script>
+</body>
+</html>
